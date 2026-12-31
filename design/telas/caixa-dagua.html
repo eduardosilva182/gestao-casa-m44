@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caixa d'água</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#0B4A94}a:hover{color:#0B2545}
+a:focus-visible,input:focus-visible{outline:3px solid #FFC531;outline-offset:4px}
+.parada{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.viva{visibility:hidden}.parada{visibility:visible}}
+#limite{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+#limite::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:#CFE6F5;box-shadow:inset 0 3px 4px rgba(11,63,140,.22)}
+#limite::-moz-range-track{height:14px;border-radius:7px;background:#CFE6F5;box-shadow:inset 0 3px 4px rgba(11,63,140,.22)}
+#limite::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FF9A85 0 8%,#E8492F 42%,#B02A14 100%);box-shadow:0 4px 6px rgba(11,37,69,.35)}
+#limite::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FF9A85 0 8%,#E8492F 42%,#B02A14 100%);box-shadow:0 4px 6px rgba(11,37,69,.35)}
+.tubo{background:linear-gradient(90deg,#0F4FA8 0%,#2F7FE0 28%,#1A62C6 60%,#0B3F8C 100%)}
+.topo{background:linear-gradient(90deg,#5FB9F2,#8FD6FA)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #A9DEF7; color: #0B2545; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.4">
+<a href="home.html" style="position: absolute; left: 24px; top: 46px; display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: none">Voltar</a>
+<img class="viva" src="../imagens/caixa-ok.webp" alt="Caixa d'água em 3D, com água em 78%" style="position: absolute; left: 138px; top: 30px; width: 300px; height: 321px">
+<img class="parada" src="../imagens/caixa-ok-parada.webp" alt="" style="position: absolute; left: 138px; top: 30px; width: 300px; height: 321px">
+<div style="position: absolute; left: 24px; top: 104px; width: 150px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1">Caixa d'água</h1>
+<span style="font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 800; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em">78%</span>
+<span style="font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.15">780 de 1.000 litros</span>
+<span style="font-size: 14px; font-weight: 500; color: #21456B">Lida às 10h40</span>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 516px; box-sizing: border-box; padding: 26px 24px 28px; background: #FFFFFF; border-radius: 32px 32px 0 0; display: flex; flex-direction: column">
+<h2 style="margin: 0; font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1">Últimas 24 horas</h2>
+<div style="position: relative; height: 246px; margin-top: 18px; display: flex; align-items: flex-end; gap: 7px">
+<sc-for list="{{ horas }}" as="h" hint-placeholder-count="12">
+<div style="position: relative; flex: 1 1 0; height: {{ h.alt }}">
+<div class="tubo" style="position: absolute; left: 0; right: 0; top: 5px; bottom: 0; border-radius: 0 0 50% 50% / 0 0 6px 6px"></div>
+<div class="topo" style="position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 50%"></div>
+</div>
+</sc-for>
+<div style="position: absolute; left: 0; right: 0; bottom: {{ linha }}; height: 3px; border-radius: 2px; background: #E8492F"></div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 500; color: #3A5570"><span>Ontem, 12h</span><span>Meia-noite</span><span>Hoje, 10h</span></div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<label for="limite" style="font-size: 16px; font-weight: 600">Avisar quando ficar abaixo de</label>
+<span style="font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; color: #B02A14">{{ limite }}%</span>
+</div>
+<input id="limite" type="range" min="10" max="70" step="5" value="{{ limite }}" onChange="{{ mudar }}">
+<span style="font-size: 14px; color: #3A5570">Só o dono da casa muda este limite.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { limite: 30 }; }
+renderVals() {
+const n = [96, 93, 90, 86, 80, 88, 97, 98, 98, 91, 82, 78];
+return {
+limite: this.state.limite,
+linha: (this.state.limite * 2.4) + 'px',
+mudar: (e) => this.setState({ limite: Number(e.target.value) }),
+horas: n.map((v) => ({ alt: (v * 2.4) + 'px' }))
+};
+}
+}
+</script>
+</body>
+</html>

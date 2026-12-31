@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seleção de casa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#0B2545}a:hover{color:#0B2545}
+a:focus-visible{outline:4px solid #FFFFFF;outline-offset:-6px}
+@keyframes nuvem{from{transform:translateX(-20px)}to{transform:translateX(60px)}}
+@keyframes flutua{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes sino{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(12deg)}82%{transform:rotate(-10deg)}88%{transform:rotate(7deg)}94%{transform:rotate(-4deg)}}
+.nuvem{animation:nuvem 16s ease-in-out infinite alternate}
+.casa{animation:flutua 4.5s ease-in-out infinite alternate}
+.sino{transform-origin:50% 18%;animation:sino 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nuvem,.casa,.sino{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #A9DEF7; color: #0B2545; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.4">
+<h1 style="position: absolute; left: 24px; top: 58px; margin: 0; width: 230px; font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -0.01em">Qual casa você quer ver?</h1>
+<img class="nuvem" src="../imagens/nuvem.webp" alt="" style="position: absolute; left: 272px; top: 72px; width: 92px">
+<a href="home.html" style="position: absolute; left: 0; top: 142px; width: 390px; height: 344px; display: block; text-decoration: none">
+<img class="casa" src="../imagens/cidade.webp" alt="Maquete 3D da casa do condomínio" style="position: absolute; left: 18px; top: -12px; width: 354px; height: 312px">
+<span style="position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 23px; line-height: 1.1">Casa do condomínio</span>
+<span style="font-weight: 600; font-size: 15px">Tudo certo</span>
+</span>
+</a>
+<a href="home-com-alerta.html" style="position: absolute; left: 0; top: 486px; width: 390px; height: 358px; display: block; background: #FFC48C; border-radius: 32px 32px 0 0; text-decoration: none">
+<img class="casa" src="../imagens/praia.webp" alt="Maquete 3D da casa da praia" style="position: absolute; left: 24px; top: -14px; width: 342px; height: 301px; animation-delay: -2s">
+<img class="sino" src="../imagens/sino.webp" alt="" style="position: absolute; left: 6px; top: 6px; width: 92px; height: 92px">
+<span style="position: absolute; left: 24px; right: 24px; bottom: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="font-family: Gabarito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 23px; line-height: 1.1">Casa da praia</span>
+<span style="font-weight: 700; font-size: 15px; color: #8A2410">Água em 22%</span>
+</span>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
