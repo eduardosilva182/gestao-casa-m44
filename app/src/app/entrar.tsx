@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Animado } from '@/componentes/Animado';
 import { Botao } from '@/componentes/Botao';
 import { CampoTexto } from '@/componentes/CampoTexto';
+import { fonteDeDados } from '@/dados';
 import { CredenciaisInvalidasError } from '@/dados/fonteDeDados';
 import { useSessao } from '@/sessao/SessaoContext';
 import { cores, fontes, fundos, LARGURA_MAXIMA } from '@/tema';
@@ -74,6 +75,7 @@ export default function Entrar() {
           <Text accessibilityRole="header" style={estilos.titulo}>
             Entre na sua casa
           </Text>
+          {fonteDeDados.dicaDeAcesso && <Text style={estilos.dica}>{fonteDeDados.dicaDeAcesso}</Text>}
           <CampoTexto
             rotulo="Usuário"
             value={usuario}
@@ -147,6 +149,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.branco,
   },
   titulo: { fontFamily: fontes.titulo, fontSize: 34, lineHeight: 36, letterSpacing: -0.34, color: cores.texto },
+  dica: { marginTop: -8, fontFamily: fontes.texto, fontSize: 14, lineHeight: 20, color: cores.textoSuave },
   aviso: { fontFamily: fontes.textoForte, fontSize: 15, lineHeight: 20, color: cores.texto },
   avisoErro: { color: cores.erro },
   botao: { marginTop: 4 },

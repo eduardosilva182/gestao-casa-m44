@@ -11,6 +11,8 @@ export class SessaoInvalidaError extends Error {}
  * Hoje a implementação é a de exemplo; a da API entra no lugar dela sem mudar as telas.
  */
 export interface FonteDeDados {
+  /** Orientação mostrada no login enquanto os dados são fictícios. A API não define este texto. */
+  readonly dicaDeAcesso?: string;
   entrar(usuario: string, senha: string): Promise<Sessao>;
   retomarSessao(token: string): Promise<Sessao>;
   listarCasas(token: string): Promise<CasaResumo[]>;

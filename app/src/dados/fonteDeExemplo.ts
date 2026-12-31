@@ -31,6 +31,8 @@ const PREFIXO_TOKEN = 'exemplo-';
 
 /** Dados fictícios em memória. Aceita qualquer senha preenchida: não há autenticação de verdade aqui. */
 export class FonteDeExemplo implements FonteDeDados {
+  readonly dicaDeAcesso = 'Versão de teste: entre como dono, morador ou admin. Digite qualquer senha, menos uma sua de verdade.';
+
   constructor(private readonly atrasoMs = 500) {}
 
   async entrar(usuario: string, senha: string): Promise<Sessao> {
